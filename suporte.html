@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suporte — Receitas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal:        #00897B;
+      --teal-light:  #E0F2F1;
+      --teal-mid:    #4DB6AC;
+      --ink:         #1a1a2e;
+      --muted:       #6b7280;
+      --rule:        #e5e7eb;
+      --bg:          #FAFAF8;
+      --card:        #ffffff;
+      --radius:      12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Layout ── */
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── Header strip ── */
+    .header {
+      background: var(--teal);
+      padding: 48px 24px 40px;
+      margin-bottom: 0;
+    }
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .app-icon {
+      display: block;
+      width: 80px;
+      height: 80px;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      margin-bottom: 20px;
+    }
+    .app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.15);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-bottom: 20px;
+    }
+    .app-badge svg { width: 14px; height: 14px; }
+
+    h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(26px, 5vw, 36px);
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .updated {
+      font-size: 13px;
+      color: rgba(255,255,255,.7);
+      letter-spacing: .02em;
+    }
+
+    /* ── Intro card ── */
+    .intro-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--teal);
+      border-radius: 0 0 var(--radius) var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 48px;
+      font-size: 15px;
+      color: #374151;
+    }
+    .intro-card strong { color: var(--teal); }
+    .intro-card code {
+      background: var(--teal-light);
+      color: var(--teal);
+      font-size: 12.5px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    /* ── Sections ── */
+    .section {
+      margin-bottom: 40px;
+      animation: fadeUp .4s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .section:nth-child(1) { animation-delay: .05s }
+    .section:nth-child(2) { animation-delay: .10s }
+    .section:nth-child(3) { animation-delay: .15s }
+    .section:nth-child(4) { animation-delay: .20s }
+    .section:nth-child(5) { animation-delay: .25s }
+    .section:nth-child(6) { animation-delay: .30s }
+    .section:nth-child(7) { animation-delay: .35s }
+    .section:nth-child(8) { animation-delay: .40s }
+
+    h2 {
+      font-family: 'Lora', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      background: var(--teal-light);
+      color: var(--teal);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    p { margin-bottom: 12px; color: #374151; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── Lists ── */
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    ul li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: #374151;
+    }
+    ul li::before {
+      content: '';
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal-mid);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    /* ── Permission cards ── */
+    .perm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 520px) { .perm-grid { grid-template-columns: 1fr; } }
+
+    .perm-card {
+      background: var(--teal-light);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .perm-card .perm-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      color: var(--teal);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .perm-card .perm-title svg {
+      width: 18px; height: 18px; flex-shrink: 0;
+    }
+    .perm-card p { font-size: 13.5px; margin: 0; }
+
+    .revoke-note {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 10px !important;
+    }
+
+    /* ── Highlight box ── */
+    .highlight {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+    .highlight p { color: #1f5c57; margin: 0; font-size: 14.5px; }
+    .highlight strong { color: var(--teal); }
+
+    /* ── Divider ── */
+    hr {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 0 0 40px;
+    }
+
+    /* ── Contact ── */
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--teal);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid var(--teal-mid);
+      padding-bottom: 1px;
+      transition: opacity .15s;
+    }
+    .contact-link:hover { opacity: .75; }
+    .contact-link svg { width: 16px; height: 16px; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding-top: 28px;
+      margin-top: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer span { display: flex; align-items: center; gap: 6px; }
+  .section { opacity:1; transform:none } .section a:not(.contact-link){color:inherit;text-decoration:underline} .contact-link{overflow-wrap:anywhere;max-width:100%}</style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<div class="header">
+  <div class="header-inner">
+    <img src="icon.png" alt="Receitas" class="app-icon" />
+    <div class="app-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2a10 10 0 0 1 10 10c0 3-1.3 5.7-3.4 7.6M9 22H6a2 2 0 0 1-2-2v-4"/>
+        <path d="M12 8v4l3 3"/>
+      </svg>
+      Receitas · Sabores de Casa
+    </div>
+    <h1>Suporte</h1>
+    <p class="updated">Última atualização: 27 de dezembro de 2026</p>
+  </div>
+</div>
+
+<!-- ── Main content ── -->
+<div class="page">
+
+<div class="intro-card">Receitas: Sabores de Casa · Ajuda para iPhone e Android. Envie sua dúvida pelo contato no fim da página.</div>
+<div class="section"><h2><span class="num">1</span> Como criar uma receita?</h2><p>Na tela inicial, toque em + e preencha os ingredientes e o modo de preparo. Se quiser incluir uma foto, permita o acesso à câmera ou à galeria.</p></div>
+<div class="section"><h2><span class="num">2</span> Como recuperar a compra?</h2><p>Entre na loja com a conta usada na compra. Abra “Sem Anúncios” e toque em “Restaurar Compra”. Se a loja não responder, verifique a conexão e tente novamente. A compra é única e vinculada à loja de origem.</p></div>
+<div class="section"><h2><span class="num">3</span> Onde estão meus dados?</h2><p>Receitas pessoais, favoritos e listas ficam no aparelho. Evite desinstalar o app ao investigar uma falha, pois isso pode apagar esses dados. Consulte a <a href="index.html">política de privacidade</a>.</p></div>
+<div class="section"><h2><span class="num">4</span> Como informar um problema?</h2><p>Informe o modelo do aparelho, as versões do sistema e do app e os passos que levaram ao erro. Não envie senhas, dados de cartão ou códigos de acesso.</p></div>
+<div class="section"><h2>Fale conosco</h2><p>João Vitor de Franca Neves · Desenvolvedor do Receitas</p>    <a class="contact-link" href="mailto:joaovitoradmob@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+        <polyline points="22,6 12,13 2,6"/>
+      </svg>
+      joaovitoradmob@gmail.com
+    </a>
+  </div>
+
+  <footer>
+    <span>© 2026 Receitas. Todos os direitos reservados.</span>
+    <span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      Receitas: Sabores de Casa
+    </span>
+  </footer>
+
+</div>
+</body>
+</html>
